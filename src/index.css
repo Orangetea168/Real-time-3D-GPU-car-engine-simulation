@@ -1,0 +1,104 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Oxanium', system-ui, sans-serif;
+    --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --slider-track: #cbd5e1;
+    --slider-thumb: #2563eb;
+    --slider-thumb-border: #eff6ff;
+    --slider-thumb-hover: #1d4ed8;
+    --scroll-track: #f1f5f9;
+    --scroll-thumb: #cbd5e1;
+    --scroll-thumb-hover: #94a3b8;
+  }
+
+  .dark {
+    --slider-track: #232834;
+    --slider-thumb: #f59e0b;
+    --slider-thumb-border: #fef3c7;
+    --slider-thumb-hover: #fbbf24;
+    --scroll-track: #101319;
+    --scroll-thumb: #2a3140;
+    --scroll-thumb-hover: #3d475c;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--font-sans);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Precision engineering range inputs */
+input[type='range'].dyno-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--slider-track);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type='range'].dyno-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 2px;
+  background: var(--slider-thumb);
+  border: 1px solid var(--slider-thumb-border);
+  cursor: pointer;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), background-color 140ms ease;
+}
+
+input[type='range'].dyno-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+  background: var(--slider-thumb-hover);
+}
+
+input[type='range'].dyno-slider::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 2px;
+  background: var(--slider-thumb);
+  border: 1px solid var(--slider-thumb-border);
+  cursor: pointer;
+}
+
+/* Subtle dual-theme scrollbars inside workbench drawers */
+.dock-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.dock-scroll::-webkit-scrollbar-track {
+  background: var(--scroll-track);
+}
+
+.dock-scroll::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border-radius: 3px;
+}
+
+.dock-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--scroll-thumb-hover);
+}

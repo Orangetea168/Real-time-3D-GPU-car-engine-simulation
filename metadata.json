@@ -1,0 +1,6 @@
+{
+  "name": "Kinetix Dyno",
+  "description": "Real-time 3D GPU car engine simulation with realistic thermodynamics, customizable mechanical parts, dynamometer testing, 3D track runs, live telemetry, and exportable tuning profiles.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
